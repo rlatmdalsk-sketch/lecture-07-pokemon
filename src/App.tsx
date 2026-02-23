@@ -9,7 +9,7 @@ function App() {
   return (
     <BrowserRouter>
         <Routes>
-            <Route path={"/pokemon/:id"} element={<Detail />} />
+            <Route path={"/detail/:id"} element={<Detail />} />
             <Route path={"/"} element={<Home />}/>
         </Routes>
     </BrowserRouter>

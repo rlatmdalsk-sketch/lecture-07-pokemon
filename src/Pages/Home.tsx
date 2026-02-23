@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import styled from "styled-components";
 import { Link } from "react-router";
+import { twMerge } from "tailwind-merge";
 
 type PokemonIp = {
     name: string;
@@ -45,11 +46,6 @@ const Card = styled.div`
     }
 `;
 
-const Header = styled.div`
-    text-align: center;
-    font-weight: bold;
-    font-size: 80px;
-`;
 
 function Home() {
     const [loading, setLoading] = useState(true);
@@ -66,26 +62,41 @@ function Home() {
 
     return (
         <>
-            <Header>POKEMON</Header>
+            <div className={(twMerge(
+                "text-center",
+                ["font-bold", "text-[80px]"]
+            ))}>POKEMON</div>
+
             <div>
                 {loading ? (
                     <div>Loading...</div>
                 ) : (
                     <>
-                        <FlexBox>
+                        <div className={twMerge(
+                            ["flex", "flex-wrap", "justify-center", "gap-15"],
+                        )}>
                             {pokemon.map((item, index) => {
                                 return (
                                     <Link to={`/detail/${index + 1}`}>
-                                        <Card key={index}>
+                                        <div key={index} className={twMerge(
+                                            ["flex", "flex-col"],
+                                            ["rounded-[10px]"],
+                                            ["shadow-[0_1px_3px_rgba(0,0,0,0.12)]"],
+                                            ["text-center"],
+                                            "w-[200px]",
+
+                                            "hover:-translate-y-5",
+                                            "hover:transition-all duration-500"
+                                        )}>
                                             <img
                                                 src={`https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${index + 1}.png`}
                                             />
                                             {item.name}
-                                        </Card>
+                                        </div>
                                     </Link>
                                 )
                             })}
-                        </FlexBox>
+                        </div>
                         ;
                     </>
                 )}
